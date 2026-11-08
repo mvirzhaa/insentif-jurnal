@@ -16,3 +16,4 @@ test('basePath resolution for root domain', () => {
   assert.equal(config.baseUrl, 'http://localhost:3000');
   assert.equal(config.basePath, '');
 });
+
