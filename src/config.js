@@ -1,5 +1,30 @@
-// Muat .env bila ada (Node >= 20.12)
-try { process.loadEnvFile(); } catch { /* tidak ada .env: pakai environment */ }
+const fs = require('fs');
+const path = require('path');
+
+// Muat .env bila ada (dukung Node >= 20.12 maupun versi sebelumnya)
+try {
+  if (typeof process.loadEnvFile === 'function') {
+    process.loadEnvFile();
+  } else {
+    const envPath = path.resolve(process.cwd(), '.env');
+    if (fs.existsSync(envPath)) {
+      const content = fs.readFileSync(envPath, 'utf8');
+      content.split(/\r?\n/).forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) return;
+        const eqIdx = trimmed.indexOf('=');
+        if (eqIdx > 0) {
+          const key = trimmed.slice(0, eqIdx).trim();
+          let val = trimmed.slice(eqIdx + 1).trim();
+          if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+            val = val.slice(1, -1);
+          }
+          if (process.env[key] === undefined) process.env[key] = val;
+        }
+      });
+    }
+  }
+} catch { /* tidak ada .env: pakai environment */ }
 
 const env = process.env;
 const bool = (v, d = false) => (v === undefined ? d : ['1', 'true', 'yes'].includes(String(v).toLowerCase()));

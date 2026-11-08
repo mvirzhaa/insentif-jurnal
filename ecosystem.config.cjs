@@ -3,6 +3,7 @@ module.exports = {
     {
       name: 'insentif-jurnal',
       script: 'src/server.js',
+      cwd: __dirname,
       instances: 1,
       autorestart: true,
       watch: false,
