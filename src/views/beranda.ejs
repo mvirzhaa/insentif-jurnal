@@ -1,0 +1,12 @@
+<%- include('partials/header', { judul: 'Beranda' }) %>
+<section class="hero">
+  <h1>Cek progres pengajuan insentif jurnal</h1>
+  <p>Masukkan token yang tercetak pada tanda terima dari staf <%= cfg.unitKode %> saat berkas Anda diserahkan.</p>
+  <form method="post" action="<%= url('/cek') %>" class="token-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input name="token" placeholder="INS-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="40" required aria-label="Token pengajuan">
+    <button class="btn primary" type="submit">Cek progres</button>
+  </form>
+  <p class="muted">Petugas <%= cfg.unitKode %>? <a href="<%= url('/login') %>">Masuk di sini</a>.</p>
+</section>
+<%- include('partials/footer') %>

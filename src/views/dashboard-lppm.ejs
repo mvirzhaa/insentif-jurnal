@@ -1,0 +1,32 @@
+<%- include('partials/header', { judul: 'Dashboard Kepala LPPM' }) %>
+<h1>Dashboard Kepala <%= cfg.unitKode %></h1>
+
+<%- include('partials/_ringkasan', { counts }) %>
+
+<section class="card">
+  <h2>Pengajuan baru dari staf <span class="hitung"><%= menungguNota.length %></span></h2>
+  <p class="muted">Pilih satu atau beberapa pengajuan lalu buat Nota Dinas kepada Kepala <%= cfg.pusatNama %>. Nomor surat dibuat otomatis dan nota langsung bertanda tangan elektronik Anda.</p>
+  <% if (menungguNota.length) { %>
+  <form method="post" action="<%= url('/lppm/nota') %>" data-konfirmasi="Buat Nota Dinas untuk pengajuan terpilih?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <%- include('partials/_tabel', { rows: menungguNota, pilih: true }) %>
+    <div class="aksi"><button class="btn primary" type="submit" data-butuh-pilihan>Buat Nota Dinas untuk yang dipilih</button></div>
+  </form>
+  <% } else { %><p class="kosong">Tidak ada pengajuan baru.</p><% } %>
+</section>
+
+<section class="card">
+  <h2>Surat permohonan menunggu tanda tangan Anda <span class="hitung"><%= menungguTtd.length %></span></h2>
+  <p class="muted">Sudah diparaf Kepala Pusat. Satu klik untuk menandatangani secara elektronik (dengan QR verifikasi).</p>
+  <% if (menungguTtd.length) { %>
+  <form method="post" action="<%= url('/lppm/ttd') %>" data-konfirmasi="Tanda tangani surat permohonan terpilih?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="kembali" value="<%= url('/dashboard') %>">
+    <%- include('partials/_tabel', { rows: menungguTtd, pilih: true }) %>
+    <div class="aksi"><button class="btn primary" type="submit" data-butuh-pilihan>Tanda tangani yang dipilih</button></div>
+  </form>
+  <% } else { %><p class="kosong">Tidak ada.</p><% } %>
+</section>
+
+<%- include('partials/_nota-tabel', { nota, judul: 'Nota Dinas terbaru' }) %>
+<%- include('partials/footer') %>

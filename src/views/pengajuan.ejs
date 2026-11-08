@@ -1,0 +1,137 @@
+<%- include('partials/header', { judul: 'Pengajuan ' + p.token }) %>
+<% const si = statusInfo(p.status); const back = url('/pengajuan/' + p.id); const role = user.role; %>
+<div class="judul-baris">
+  <h1><%= p.nama_pengaju %></h1>
+  <span class="badge badge-<%= si.tone %> besar"><%= si.label %></span>
+</div>
+
+<% if (['pending', 'ditolak'].includes(p.status) && p.komentar_pusat) { %>
+  <div class="alert alert-<%= p.status === 'ditolak' ? 'error' : 'warn' %>"><strong>Komentar Kepala Pusat:</strong> <%= p.komentar_pusat %></div>
+<% } %>
+
+<section class="card">
+  <h2>Data pengajuan</h2>
+  <dl class="detail">
+    <dt>Token</dt><dd><code><%= p.token %></code></dd>
+    <dt>Nama pengaju</dt><dd><%= p.nama_pengaju %></dd>
+    <dt>NIDN</dt><dd><%= p.nidn %></dd>
+    <dt>Program studi</dt><dd><%= p.prodi %></dd>
+    <dt>Judul jurnal</dt><dd><%= p.judul_jurnal %></dd>
+    <dt>Topik penelitian</dt><dd><%= p.topik_penelitian %></dd>
+    <dt>Diinput</dt><dd><%= fmt.waktuWib(p.created_at) %></dd>
+  </dl>
+  <div class="aksi">
+    <% if (role === 'staf') { %>
+      <a class="btn small" href="<%= url('/pengajuan/' + p.id + '/tanda-terima') %>">Tanda terima / token</a>
+      <% if (p.status === 'diterima_staf') { %><a class="btn small" href="<%= url('/pengajuan/' + p.id + '/edit') %>">Ubah data</a><% } %>
+    <% } %>
+  </div>
+</section>
+
+<%# ---------- Tindakan sesuai peran dan status ---------- %>
+<% if (role === 'kepala_lppm' && p.status === 'diterima_staf') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: Nota Dinas</h2>
+  <form method="post" action="<%= url('/lppm/nota') %>" data-konfirmasi="Buat Nota Dinas untuk pengajuan ini?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="ids" value="<%= p.id %>">
+    <button class="btn primary" type="submit">Buat Nota Dinas ke Kepala Pusat</button>
+  </form>
+</section>
+<% } %>
+
+<% if (role === 'kepala_pusat' && p.status === 'nota_dinas') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: hasil pemeriksaan berkas</h2>
+  <%- include('partials/_periksa', { p, kembali: back }) %>
+</section>
+<% } %>
+
+<% if (role === 'staf' && p.status === 'pending') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: lengkapi berkas</h2>
+  <form method="post" action="<%= url('/staf/lengkapi/' + p.id) %>" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="kembali" value="<%= back %>">
+    <label>Apa yang sudah dilengkapi?
+      <textarea name="catatan" rows="2" maxlength="1000" required></textarea>
+    </label>
+    <button class="btn primary" type="submit">Berkas sudah dilengkapi, periksa ulang</button>
+  </form>
+</section>
+<% } %>
+
+<% if (role === 'staf' && p.status === 'diterima_pusat') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: surat permohonan pencairan</h2>
+  <form method="post" action="<%= url('/staf/surat') %>" data-konfirmasi="Buat surat permohonan pencairan untuk pengajuan ini?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="ids" value="<%= p.id %>"><input type="hidden" name="kembali" value="<%= back %>">
+    <button class="btn primary" type="submit">Buat surat permohonan pencairan ke Rektor</button>
+  </form>
+</section>
+<% } %>
+
+<% if (role === 'kepala_pusat' && p.status === 'surat_menunggu_paraf') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: paraf</h2>
+  <form method="post" action="<%= url('/pusat/paraf') %>" data-konfirmasi="Paraf surat permohonan ini?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="ids" value="<%= p.id %>"><input type="hidden" name="kembali" value="<%= back %>">
+    <button class="btn primary" type="submit">Paraf surat permohonan</button>
+  </form>
+</section>
+<% } %>
+
+<% if (role === 'kepala_lppm' && p.status === 'surat_menunggu_ttd') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: tanda tangan</h2>
+  <form method="post" action="<%= url('/lppm/ttd') %>" data-konfirmasi="Tanda tangani surat permohonan ini?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="ids" value="<%= p.id %>"><input type="hidden" name="kembali" value="<%= back %>">
+    <button class="btn primary" type="submit">Tanda tangani surat permohonan</button>
+  </form>
+</section>
+<% } %>
+
+<% if (role === 'staf' && p.status === 'surat_diterima_kepala') { %>
+<section class="card aksi-card">
+  <h2>Tindakan: serahkan ke Keuangan</h2>
+  <p class="muted">Cetak surat (tombol di bawah), serahkan ke Keuangan, lalu ubah status setelah surat diterima.</p>
+  <form method="post" action="<%= url('/staf/pencairan') %>" class="form" data-konfirmasi="Surat sudah diterima Keuangan?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="ids" value="<%= p.id %>"><input type="hidden" name="kembali" value="<%= back %>">
+    <label>Catatan (opsional)
+      <input name="catatan" maxlength="500" placeholder="mis. diterima Bu Rina, bagian Keuangan">
+    </label>
+    <button class="btn primary" type="submit">Surat sudah diterima Keuangan, proses pencairan</button>
+  </form>
+</section>
+<% } %>
+
+<%# ---------- Dokumen ---------- %>
+<% if (p.nota_id || p.surat_id) { %>
+<section class="card">
+  <h2>Dokumen</h2>
+  <ul class="dok">
+    <% if (p.nota_id) { %>
+    <li><strong>Nota Dinas</strong> <%= p.nota_nomor %> (<%= fmt.tanggalPanjang(p.nota_tanggal) %>)
+      <a class="btn small" href="<%= url('/nota/' + p.nota_id + '/pdf') %>" target="_blank" rel="noopener">Lihat / cetak</a>
+      <a class="btn small" href="<%= url('/nota/' + p.nota_id + '/pdf?unduh=1') %>">Unduh PDF</a></li>
+    <% } %>
+    <% if (p.surat_id) { %>
+    <li><strong>Surat Permohonan Pencairan</strong> <%= p.surat_nomor %> (<%= fmt.tanggalPanjang(p.surat_tanggal) %>)
+      <br><small>Paraf Kepala Pusat: <%= p.paraf_at ? p.paraf_nama + ', ' + fmt.waktuWib(p.paraf_at) : 'belum' %> &middot;
+      TTD Kepala LPPM: <%= p.ttd_at ? p.ttd_nama + ', ' + fmt.waktuWib(p.ttd_at) : 'belum' %></small><br>
+      <a class="btn small" href="<%= url('/surat/' + p.surat_id + '/pdf') %>" target="_blank" rel="noopener"><%= p.ttd_at ? 'Lihat / cetak' : 'Pratinjau draf' %></a>
+      <a class="btn small" href="<%= url('/surat/' + p.surat_id + '/pdf?unduh=1') %>">Unduh PDF</a></li>
+    <% } %>
+  </ul>
+</section>
+<% } %>
+
+<section class="card">
+  <h2>Riwayat</h2>
+  <ul class="riwayat">
+    <% riwayat.slice().reverse().forEach(function (r) { %>
+      <li><time><%= fmt.waktuWib(r.created_at) %></time> <strong><%= statusInfo(r.status).label %></strong>
+        <% if (r.oleh_nama) { %><small>oleh <%= r.oleh_nama %></small><% } %>
+        <% if (r.keterangan) { %><br><small><%= r.keterangan %></small><% } %></li>
+    <% }) %>
+  </ul>
+</section>
+<%- include('partials/footer') %>

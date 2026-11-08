@@ -1,0 +1,19 @@
+<section class="card">
+  <div class="judul-baris"><h2><%= judul %></h2><a href="<%= url('/nota') %>">Lihat semua</a></div>
+  <% if (nota.length) { %>
+  <div class="tabel-wrap"><table class="tabel">
+    <thead><tr><th>Nomor</th><th>Tanggal</th><th>Jumlah berkas</th><th>Belum diperiksa</th><th>PDF</th></tr></thead>
+    <tbody>
+    <% nota.forEach(function (n) { %>
+      <tr>
+        <td><a href="<%= url('/nota/' + n.id) %>"><%= n.nomor %></a></td>
+        <td><%= fmt.tanggalPanjang(n.tanggal) %></td>
+        <td><%= n.jumlah %></td>
+        <td><%= n.belum_diperiksa %></td>
+        <td><a href="<%= url('/nota/' + n.id + '/pdf') %>" target="_blank" rel="noopener">Lihat</a> &middot; <a href="<%= url('/nota/' + n.id + '/pdf?unduh=1') %>">Unduh</a></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+  <% } else { %><p class="kosong">Belum ada nota dinas.</p><% } %>
+</section>

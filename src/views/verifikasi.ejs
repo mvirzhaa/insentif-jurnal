@@ -1,0 +1,42 @@
+<%- include('partials/header', { judul: 'Verifikasi Dokumen' }) %>
+<% if (!data) { %>
+<section class="card narrow center">
+  <div class="stempel stempel-error">TIDAK DITEMUKAN</div>
+  <h1>Dokumen tidak terdaftar</h1>
+  <p>Kode verifikasi ini tidak cocok dengan dokumen mana pun di sistem. Dokumen kemungkinan tidak asli.</p>
+</section>
+<% } else if (jenis === 'nota') { %>
+<section class="card narrow">
+  <div class="stempel stempel-ok">DOKUMEN SAH</div>
+  <h1>Nota Dinas</h1>
+  <dl class="detail">
+    <dt>Nomor</dt><dd><%= data.nomor %></dd>
+    <dt>Tanggal</dt><dd><%= fmt.tanggalPanjang(data.tanggal) %></dd>
+    <dt>Dari</dt><dd>Kepala LPPM</dd>
+    <dt>Kepada</dt><dd>Kepala <%= cfg.pusatNama %></dd>
+    <dt>Perihal</dt><dd>Pemeriksaan berkas fisik pengajuan insentif jurnal (<%= data.jumlah %> berkas)</dd>
+    <dt>Ditandatangani</dt><dd><%= data.ttd_nama %><br><small><%= fmt.waktuWib(data.ttd_at) %></small></dd>
+  </dl>
+</section>
+<% } else { const lengkap = !!data.ttd_at; %>
+<section class="card narrow">
+  <% if (lengkap) { %><div class="stempel stempel-ok">DOKUMEN SAH</div>
+  <% } else { %><div class="stempel stempel-warn">BELUM LENGKAP</div><% } %>
+  <h1>Surat Permohonan Pencairan Insentif</h1>
+  <% if (!lengkap) { %><p class="alert alert-warn">Surat ini belum ditandatangani Kepala LPPM. Anggap sebagai draf, bukan surat resmi.</p><% } %>
+  <dl class="detail">
+    <dt>Nomor</dt><dd><%= data.nomor %></dd>
+    <dt>Tanggal</dt><dd><%= fmt.tanggalPanjang(data.tanggal) %></dd>
+    <dt>Kepada</dt><dd>Rektor <%= cfg.institusiNama %></dd>
+    <dt>Hal</dt><dd>Permohonan pencairan insentif publikasi jurnal</dd>
+    <dt>Atas nama</dt><dd><%= data.nama_pengaju %><br><small>NIDN <%= fmt.maskNidn(data.nidn) %> &middot; <%= data.prodi %></small></dd>
+    <dt>Judul jurnal</dt><dd><%= data.judul_jurnal %></dd>
+    <% if (data.nota_nomor) { %><dt>Dasar</dt><dd>Nota Dinas <%= data.nota_nomor %></dd><% } %>
+    <dt>Paraf Kepala Pusat</dt>
+    <dd><% if (data.paraf_at) { %><%= data.paraf_nama %><br><small><%= fmt.waktuWib(data.paraf_at) %></small><% } else { %><span class="muted">belum diparaf</span><% } %></dd>
+    <dt>Tanda tangan Kepala LPPM</dt>
+    <dd><% if (lengkap) { %><%= data.ttd_nama %><br><small><%= fmt.waktuWib(data.ttd_at) %></small><% } else { %><span class="muted">belum ditandatangani</span><% } %></dd>
+  </dl>
+</section>
+<% } %>
+<%- include('partials/footer') %>

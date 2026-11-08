@@ -1,0 +1,8 @@
+<div class="kartu-grid">
+  <% Object.keys(STATUS).forEach(function (k) { %>
+    <a class="kartu-angka tone-<%= STATUS[k].tone %>" href="<%= url('/pengajuan?status=' + k) %>">
+      <strong><%= counts[k] || 0 %></strong>
+      <span><%= STATUS[k].label %></span>
+    </a>
+  <% }) %>
+</div>

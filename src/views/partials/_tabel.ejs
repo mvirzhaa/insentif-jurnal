@@ -1,0 +1,27 @@
+<div class="tabel-wrap">
+<table class="tabel">
+  <thead>
+    <tr>
+      <% if (locals.pilih) { %><th class="cek"><input type="checkbox" data-semua aria-label="Pilih semua"></th><% } %>
+      <th>Token</th><th>Pengaju</th><th>Judul jurnal / Prodi</th><th>Status</th><th>Nomor surat</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+  <% rows.forEach(function (p) { const si = statusInfo(p.status); %>
+    <tr>
+      <% if (locals.pilih) { %><td class="cek"><input type="checkbox" name="ids" value="<%= p.id %>" aria-label="Pilih <%= p.nama_pengaju %>"></td><% } %>
+      <td><code><%= p.token %></code></td>
+      <td><strong><%= p.nama_pengaju %></strong><br><small>NIDN <%= p.nidn %></small></td>
+      <td><%= p.judul_jurnal %><br><small><%= p.prodi %> &middot; <%= p.topik_penelitian %></small></td>
+      <td><span class="badge badge-<%= si.tone %>"><%= si.label %></span></td>
+      <td><small>
+        <% if (p.nota_nomor) { %>ND: <%= p.nota_nomor %><br><% } %>
+        <% if (p.surat_nomor) { %>SP: <%= p.surat_nomor %><% } %>
+        <% if (!p.nota_nomor && !p.surat_nomor) { %>-<% } %>
+      </small></td>
+      <td><a class="btn small" href="<%= url('/pengajuan/' + p.id) %>">Buka</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>

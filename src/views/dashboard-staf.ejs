@@ -1,0 +1,48 @@
+<%- include('partials/header', { judul: 'Dashboard Staf' }) %>
+<div class="judul-baris">
+  <h1>Dashboard Staf <%= cfg.unitKode %></h1>
+  <a class="btn primary" href="<%= url('/pengajuan/baru') %>">+ Input pengajuan baru</a>
+</div>
+
+<%- include('partials/_ringkasan', { counts }) %>
+
+<section class="card">
+  <h2>Surat permohonan pencairan siap dibuat <span class="hitung"><%= diterimaPusat.length %></span></h2>
+  <p class="muted">Berkas sudah diterima Kepala Pusat. Pilih lalu klik satu kali, nomor surat dibuat otomatis dan diteruskan ke Kepala Pusat untuk paraf.</p>
+  <% if (diterimaPusat.length) { %>
+  <form method="post" action="<%= url('/staf/surat') %>" data-konfirmasi="Buat surat permohonan pencairan untuk pengajuan terpilih?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="kembali" value="<%= url('/dashboard') %>">
+    <%- include('partials/_tabel', { rows: diterimaPusat, pilih: true }) %>
+    <div class="aksi"><button class="btn primary" type="submit" data-butuh-pilihan>Buat surat permohonan untuk yang dipilih</button></div>
+  </form>
+  <% } else { %><p class="kosong">Tidak ada.</p><% } %>
+</section>
+
+<section class="card">
+  <h2>Berkas pending <span class="hitung"><%= pending.length %></span></h2>
+  <p class="muted">Kepala Pusat meminta berkas dilengkapi. Buka pengajuan, lihat alasannya, lalu tandai bila sudah dilengkapi.</p>
+  <% if (pending.length) { %><%- include('partials/_tabel', { rows: pending }) %><% } else { %><p class="kosong">Tidak ada.</p><% } %>
+</section>
+
+<section class="card">
+  <h2>Surat sudah ditandatangani Kepala LPPM <span class="hitung"><%= suratSiap.length %></span></h2>
+  <p class="muted">Cetak surat, serahkan ke Keuangan. Setelah Keuangan menerima, ubah status menjadi Proses Pencairan.</p>
+  <% if (suratSiap.length) { %>
+  <form method="post" action="<%= url('/staf/pencairan') %>" data-konfirmasi="Surat sudah diterima Keuangan? Status akan menjadi Proses Pencairan.">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="kembali" value="<%= url('/dashboard') %>">
+    <%- include('partials/_tabel', { rows: suratSiap, pilih: true }) %>
+    <div class="aksi">
+      <button class="btn primary" type="submit" data-butuh-pilihan>Surat sudah diterima Keuangan, proses pencairan</button>
+      <span class="muted">Cetak PDF surat dari tombol Buka pada masing-masing pengajuan.</span>
+    </div>
+  </form>
+  <% } else { %><p class="kosong">Tidak ada.</p><% } %>
+</section>
+
+<section class="card">
+  <div class="judul-baris"><h2>Terbaru</h2><a href="<%= url('/pengajuan') %>">Lihat semua</a></div>
+  <% if (terbaru.length) { %><%- include('partials/_tabel', { rows: terbaru }) %><% } else { %><p class="kosong">Belum ada pengajuan.</p><% } %>
+</section>
+<%- include('partials/footer') %>

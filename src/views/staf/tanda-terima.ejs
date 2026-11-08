@@ -1,0 +1,22 @@
+<%- include('../partials/header', { judul: 'Tanda Terima' }) %>
+<section class="card narrow tanda-terima">
+  <p class="muted kop-kecil"><%= cfg.institusiNama %> &middot; <%= cfg.unitNama %></p>
+  <h1>Tanda Terima Pengajuan Insentif Jurnal</h1>
+  <p>Token untuk mengecek progres pengajuan:</p>
+  <div class="token-besar" id="token-besar"><%= p.token %></div>
+  <dl class="detail">
+    <dt>Nama pengaju</dt><dd><%= p.nama_pengaju %></dd>
+    <dt>NIDN</dt><dd><%= p.nidn %></dd>
+    <dt>Program studi</dt><dd><%= p.prodi %></dd>
+    <dt>Judul jurnal</dt><dd><%= p.judul_jurnal %></dd>
+    <dt>Topik penelitian</dt><dd><%= p.topik_penelitian %></dd>
+    <dt>Diterima</dt><dd><%= fmt.waktuWib(p.created_at) %></dd>
+  </dl>
+  <p>Cek progres kapan saja di <strong><%= cfg.baseUrl %>/cek</strong> dengan memasukkan token di atas.</p>
+  <div class="aksi noprint">
+    <button class="btn primary" type="button" data-cetak>Cetak tanda terima</button>
+    <a class="btn" href="<%= url('/pengajuan/baru') %>">Input pengajuan lain</a>
+    <a class="btn" href="<%= url('/pengajuan/' + p.id) %>">Lihat pengajuan</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

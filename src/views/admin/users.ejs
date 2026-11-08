@@ -1,0 +1,50 @@
+<%- include('../partials/header', { judul: 'Pengguna' }) %>
+<h1>Kelola pengguna</h1>
+<p class="muted">Nama, NIP, dan jabatan Kepala LPPM dan Kepala Pusat dicetak pada nota dinas dan surat permohonan. Perubahan hanya berlaku untuk dokumen yang dibuat atau ditandatangani sesudahnya.</p>
+
+<section class="card">
+  <h2>Tambah akun</h2>
+  <% if (galat) { %><div class="alert alert-error"><%= galat %></div><% } %>
+  <form method="post" action="<%= url('/admin/users') %>" class="form grid2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Username <input name="username" value="<%= v.username || '' %>" required></label>
+    <label>Nama lengkap (beserta gelar) <input name="nama" value="<%= v.nama || '' %>" required></label>
+    <label>NIP / NIDN <input name="nip" value="<%= v.nip || '' %>"></label>
+    <label>Jabatan <input name="jabatan" value="<%= v.jabatan || '' %>"></label>
+    <label>Peran
+      <select name="role" required>
+        <% ROLES.forEach(function (r) { %><option value="<%= r %>" <%= v.role === r ? 'selected' : '' %>><%= roleLabel[r] %></option><% }) %>
+      </select>
+    </label>
+    <label>Kata sandi awal (min. 8 karakter) <input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+    <div><button class="btn primary" type="submit">Tambah akun</button></div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Akun terdaftar</h2>
+  <% users.forEach(function (u) { %>
+    <div class="user-row <%= u.aktif ? '' : 'nonaktif' %>">
+      <form method="post" action="<%= url('/admin/users/' + u.id) %>" class="form grid2">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div><strong><%= u.username %></strong><%= u.id === user.id ? ' (Anda)' : '' %></div>
+        <label>Peran
+          <select name="role">
+            <% ROLES.forEach(function (r) { %><option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= roleLabel[r] %></option><% }) %>
+          </select>
+        </label>
+        <label>Nama <input name="nama" value="<%= u.nama %>" required></label>
+        <label>NIP <input name="nip" value="<%= u.nip || '' %>"></label>
+        <label>Jabatan <input name="jabatan" value="<%= u.jabatan || '' %>"></label>
+        <label class="cek-baris"><input type="checkbox" name="aktif" value="1" <%= u.aktif ? 'checked' : '' %>> Aktif</label>
+        <div><button class="btn small" type="submit">Simpan</button></div>
+      </form>
+      <form method="post" action="<%= url('/admin/users/' + u.id + '/password') %>" class="inline-form" data-konfirmasi="Atur ulang kata sandi <%= u.username %>?">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="password" name="password" placeholder="Kata sandi baru (min. 8)" minlength="8" autocomplete="new-password" required aria-label="Kata sandi baru untuk <%= u.username %>">
+        <button class="btn small" type="submit">Atur ulang sandi</button>
+      </form>
+    </div>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

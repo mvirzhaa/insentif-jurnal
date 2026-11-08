@@ -1,0 +1,29 @@
+<%- include('../partials/header', { judul: judul }) %>
+<section class="card narrow">
+  <h1><%= judul %></h1>
+  <% if (!edit) { %><p class="muted">Isi sesuai berkas fisik yang diterima. Setelah disimpan, sistem menerbitkan token untuk pengaju.</p><% } %>
+  <% if (errors.length) { %><div class="alert alert-error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div><% } %>
+  <form method="post" action="<%= url(aksi) %>" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Nama pengaju
+      <input name="nama_pengaju" value="<%= v.nama_pengaju || '' %>" maxlength="150" required autofocus>
+    </label>
+    <label>NIDN dosen
+      <input name="nidn" value="<%= v.nidn || '' %>" inputmode="numeric" pattern="[0-9 ]{8,24}" maxlength="24" required>
+    </label>
+    <label>Program studi
+      <input name="prodi" value="<%= v.prodi || '' %>" maxlength="150" required>
+    </label>
+    <label>Judul jurnal
+      <textarea name="judul_jurnal" rows="3" maxlength="500" required><%= v.judul_jurnal || '' %></textarea>
+    </label>
+    <label>Topik penelitian
+      <input name="topik_penelitian" value="<%= v.topik_penelitian || '' %>" maxlength="500" required>
+    </label>
+    <div class="aksi">
+      <button class="btn primary" type="submit"><%= edit ? 'Simpan perubahan' : 'Simpan dan terbitkan token' %></button>
+      <a class="btn" href="<%= url(edit ? '/pengajuan/' + id : '/dashboard') %>">Batal</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

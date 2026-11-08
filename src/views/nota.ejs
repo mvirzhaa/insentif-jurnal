@@ -1,0 +1,38 @@
+<%- include('partials/header', { judul: 'Nota Dinas ' + nota.nomor }) %>
+<div class="judul-baris">
+  <h1>Nota Dinas <%= nota.nomor %></h1>
+  <div class="aksi">
+    <a class="btn" href="<%= url('/nota/' + nota.id + '/pdf') %>" target="_blank" rel="noopener">Lihat / cetak PDF</a>
+    <a class="btn primary" href="<%= url('/nota/' + nota.id + '/pdf?unduh=1') %>">Unduh PDF</a>
+  </div>
+</div>
+<section class="card">
+  <dl class="detail">
+    <dt>Tanggal</dt><dd><%= fmt.tanggalPanjang(nota.tanggal) %></dd>
+    <dt>Dari</dt><dd>Kepala LPPM (<%= nota.ttd_nama %>)</dd>
+    <dt>Kepada</dt><dd>Kepala <%= cfg.pusatNama %></dd>
+    <dt>Perihal</dt><dd>Pemeriksaan berkas fisik pengajuan insentif jurnal</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>Berkas yang harus diperiksa <span class="hitung"><%= items.length %></span></h2>
+  <% if (user.role === 'kepala_pusat') { %><p class="muted">Setelah memeriksa berkas fisik, isi hasilnya pada kolom paling kanan.</p><% } %>
+  <div class="tabel-wrap"><table class="tabel">
+    <thead><tr><th>Pengaju</th><th>Judul jurnal / Prodi</th><th>Status</th><% if (user.role === 'kepala_pusat') { %><th>Hasil pemeriksaan</th><% } %></tr></thead>
+    <tbody>
+    <% items.forEach(function (p) { const si = statusInfo(p.status); %>
+      <tr>
+        <td><strong><%= p.nama_pengaju %></strong><br><small>NIDN <%= p.nidn %></small></td>
+        <td><a href="<%= url('/pengajuan/' + p.id) %>"><%= p.judul_jurnal %></a><br><small><%= p.prodi %> &middot; <%= p.topik_penelitian %></small></td>
+        <td><span class="badge badge-<%= si.tone %>"><%= si.label %></span>
+          <% if (p.komentar_pusat && ['pending', 'ditolak'].includes(p.status)) { %><br><small><%= p.komentar_pusat %></small><% } %></td>
+        <% if (user.role === 'kepala_pusat') { %>
+          <td class="lebar"><% if (p.status === 'nota_dinas') { %><%- include('partials/_periksa', { p, kembali: url('/nota/' + nota.id) }) %><% } else { %><span class="muted">Sudah diperiksa</span><% } %></td>
+        <% } %>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+</section>
+<%- include('partials/footer') %>

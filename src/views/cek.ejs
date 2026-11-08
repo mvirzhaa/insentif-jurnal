@@ -1,0 +1,48 @@
+<%- include('partials/header', { judul: 'Cek Progres' }) %>
+<section class="card narrow">
+  <h1>Cek progres pengajuan</h1>
+  <form method="post" action="<%= url('/cek') %>" class="token-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input name="token" value="<%= token %>" placeholder="INS-XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="40" required aria-label="Token pengajuan">
+    <button class="btn primary" type="submit">Cek</button>
+  </form>
+  <% if (galat) { %><div class="alert alert-error"><%= galat %></div><% } %>
+</section>
+
+<% if (hasil) { const p = hasil.p; const si = statusInfo(p.status); %>
+<section class="card">
+  <div class="judul-baris">
+    <h2><%= p.nama_pengaju %></h2>
+    <span class="badge badge-<%= si.tone %>"><%= si.label %></span>
+  </div>
+  <p class="judul-jurnal"><%= p.judul_jurnal %></p>
+  <p class="muted"><%= p.prodi %> &middot; NIDN <%= fmt.maskNidn(p.nidn) %> &middot; Token <code><%= p.token %></code></p>
+  <p><%= si.publik %></p>
+  <% if (['pending', 'ditolak'].includes(p.status) && p.komentar_pusat) { %>
+    <div class="alert alert-<%= p.status === 'ditolak' ? 'error' : 'warn' %>"><strong>Catatan pemeriksa:</strong> <%= p.komentar_pusat %></div>
+  <% } %>
+
+  <ol class="timeline">
+    <% TAHAP_PUBLIK.forEach(function (nama, i) {
+         const no = i + 1; let st = 'todo';
+         if (no <= si.selesai) st = 'done';
+         else if (no === si.selesai + 1 && !si.final) st = p.status === 'pending' ? 'warn' : 'current';
+         else if (no === si.selesai + 1 && p.status === 'ditolak') st = 'failed'; %>
+      <li class="tl-<%= st %>"><span class="dot"></span><%= nama %>
+        <% if (st === 'current') { %><em>sedang berjalan</em><% } %>
+        <% if (st === 'warn') { %><em>perlu dilengkapi</em><% } %>
+        <% if (st === 'failed') { %><em>ditolak</em><% } %>
+      </li>
+    <% }) %>
+  </ol>
+
+  <h3>Riwayat</h3>
+  <ul class="riwayat">
+    <% hasil.riwayat.slice().reverse().forEach(function (r) { %>
+      <li><time><%= fmt.waktuWib(r.created_at) %></time> <strong><%= statusInfo(r.status).label %></strong>
+        <% if (r.keterangan) { %><br><small><%= r.keterangan %></small><% } %></li>
+    <% }) %>
+  </ul>
+</section>
+<% } %>
+<%- include('partials/footer') %>

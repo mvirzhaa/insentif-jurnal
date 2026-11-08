@@ -1,0 +1,8 @@
+<%- include('partials/header', { judul: 'Dashboard Admin' }) %>
+<div class="judul-baris">
+  <h1>Dashboard Administrator</h1>
+  <a class="btn" href="<%= url('/admin/users') %>">Kelola pengguna</a>
+</div>
+<%- include('partials/_ringkasan', { counts }) %>
+<p><a href="<%= url('/pengajuan') %>">Lihat semua pengajuan</a></p>
+<%- include('partials/footer') %>

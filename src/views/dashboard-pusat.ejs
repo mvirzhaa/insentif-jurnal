@@ -1,0 +1,40 @@
+<%- include('partials/header', { judul: 'Dashboard Kepala Pusat' }) %>
+<h1>Dashboard Kepala <%= cfg.pusatNama %></h1>
+
+<%- include('partials/_ringkasan', { counts }) %>
+
+<section class="card">
+  <h2>Berkas menunggu pemeriksaan <span class="hitung"><%= menungguPeriksa.length %></span></h2>
+  <p class="muted">Periksa berkas fisik berdasarkan nota dinas, lalu pilih Diterima, Pending, atau Ditolak beserta komentarnya.</p>
+  <% if (menungguPeriksa.length) { %>
+  <div class="tabel-wrap"><table class="tabel">
+    <thead><tr><th>Nota Dinas</th><th>Pengaju</th><th>Judul jurnal / Prodi</th><th>Hasil pemeriksaan</th></tr></thead>
+    <tbody>
+    <% menungguPeriksa.forEach(function (p) { %>
+      <tr>
+        <td><a href="<%= url('/nota/' + p.nota_id) %>"><%= p.nota_nomor %></a></td>
+        <td><strong><%= p.nama_pengaju %></strong><br><small>NIDN <%= p.nidn %></small></td>
+        <td><a href="<%= url('/pengajuan/' + p.id) %>"><%= p.judul_jurnal %></a><br><small><%= p.prodi %> &middot; <%= p.topik_penelitian %></small></td>
+        <td class="lebar"><%- include('partials/_periksa', { p, kembali: url('/dashboard') }) %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table></div>
+  <% } else { %><p class="kosong">Tidak ada berkas yang menunggu.</p><% } %>
+</section>
+
+<section class="card">
+  <h2>Surat permohonan menunggu paraf Anda <span class="hitung"><%= menungguParaf.length %></span></h2>
+  <p class="muted">Satu klik untuk memaraf secara elektronik. Surat lalu diteruskan ke Kepala LPPM untuk tanda tangan.</p>
+  <% if (menungguParaf.length) { %>
+  <form method="post" action="<%= url('/pusat/paraf') %>" data-konfirmasi="Paraf surat permohonan terpilih?">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="kembali" value="<%= url('/dashboard') %>">
+    <%- include('partials/_tabel', { rows: menungguParaf, pilih: true }) %>
+    <div class="aksi"><button class="btn primary" type="submit" data-butuh-pilihan>Paraf yang dipilih</button></div>
+  </form>
+  <% } else { %><p class="kosong">Tidak ada.</p><% } %>
+</section>
+
+<%- include('partials/_nota-tabel', { nota, judul: 'Nota Dinas terbaru' }) %>
+<%- include('partials/footer') %>

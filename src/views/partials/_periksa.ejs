@@ -1,0 +1,11 @@
+<form method="post" action="<%= url('/pusat/periksa/' + p.id) %>" class="periksa" data-periksa>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="kembali" value="<%= kembali %>">
+  <div class="radios">
+    <label><input type="radio" name="keputusan" value="diterima" required> Diterima</label>
+    <label><input type="radio" name="keputusan" value="pending"> Pending</label>
+    <label><input type="radio" name="keputusan" value="ditolak"> Ditolak</label>
+  </div>
+  <textarea name="komentar" rows="2" maxlength="1000" placeholder="Komentar. Wajib diisi alasannya bila Pending atau Ditolak."></textarea>
+  <button class="btn primary small" type="submit">Simpan hasil</button>
+</form>

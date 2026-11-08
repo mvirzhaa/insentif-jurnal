@@ -1,0 +1,19 @@
+<%- include('partials/header', { judul: 'Semua Pengajuan' }) %>
+<div class="judul-baris">
+  <h1>Semua pengajuan</h1>
+  <% if (user.role === 'staf') { %><a class="btn primary" href="<%= url('/pengajuan/baru') %>">+ Input pengajuan baru</a><% } %>
+</div>
+<form method="get" action="<%= url('/pengajuan') %>" class="filter">
+  <input type="search" name="q" value="<%= q %>" placeholder="Cari nama, judul, NIDN, prodi, token" aria-label="Cari">
+  <select name="status" aria-label="Status">
+    <option value="">Semua status</option>
+    <% Object.keys(STATUS).forEach(function (k) { %><option value="<%= k %>" <%= status === k ? 'selected' : '' %>><%= STATUS[k].label %></option><% }) %>
+  </select>
+  <button class="btn" type="submit">Terapkan</button>
+  <% if (q || status) { %><a href="<%= url('/pengajuan') %>">Reset</a><% } %>
+</form>
+<section class="card">
+  <p class="muted"><%= rows.length %> pengajuan<%= rows.length >= 500 ? ' (dibatasi 500 terbaru)' : '' %></p>
+  <% if (rows.length) { %><%- include('partials/_tabel', { rows }) %><% } else { %><p class="kosong">Tidak ada pengajuan yang cocok.</p><% } %>
+</section>
+<%- include('partials/footer') %>

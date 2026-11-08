@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= locals.judul ? judul + ' | ' : '' %>Insentif Jurnal <%= cfg.unitKode %></title>
+  <link rel="stylesheet" href="<%= url('/style.css') %>">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="<%= url('/') %>"><span class="brand-mark">IJ</span> Insentif Jurnal <small><%= cfg.unitKode %> <%= cfg.institusiKode %></small></a>
+    <% if (user) { %>
+      <nav class="nav">
+        <a href="<%= url('/dashboard') %>" class="<%= path === '/dashboard' ? 'on' : '' %>">Dashboard</a>
+        <% if (user.role === 'staf') { %><a href="<%= url('/pengajuan/baru') %>" class="<%= path === '/pengajuan/baru' ? 'on' : '' %>">Input Pengajuan</a><% } %>
+        <a href="<%= url('/pengajuan') %>" class="<%= path === '/pengajuan' ? 'on' : '' %>">Semua Pengajuan</a>
+        <% if (user.role !== 'staf' && user.role !== 'admin') { %><a href="<%= url('/nota') %>" class="<%= path === '/nota' ? 'on' : '' %>">Nota Dinas</a><% } %>
+        <% if (user.role === 'admin') { %><a href="<%= url('/admin/users') %>" class="<%= path === '/admin/users' ? 'on' : '' %>">Pengguna</a><% } %>
+      </nav>
+      <div class="akun">
+        <span class="akun-nama"><%= user.nama %> <em><%= roleLabel[user.role] %></em></span>
+        <a href="<%= url('/akun/password') %>">Ubah sandi</a>
+        <form method="post" action="<%= url('/logout') %>" class="inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="link" type="submit">Keluar</button></form>
+      </div>
+    <% } else { %>
+      <nav class="nav"><a href="<%= url('/cek') %>">Cek Progres</a><a href="<%= url('/login') %>">Login Petugas</a></nav>
+    <% } %>
+  </div>
+</header>
+<main class="wrap">
+<% if (flash) { %><div class="alert alert-<%= flash.type %>" role="status"><%= flash.text %></div><% } %>
