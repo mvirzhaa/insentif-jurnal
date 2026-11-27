@@ -27,14 +27,14 @@
 
 <section class="card">
   <h2>Surat sudah ditandatangani Kepala LPPM <span class="hitung"><%= suratSiap.length %></span></h2>
-  <p class="muted">Cetak surat, serahkan ke Keuangan. Setelah Keuangan menerima, ubah status menjadi Proses Pencairan.</p>
+  <p class="muted">Cetak surat, serahkan/ajukan ke Rektor. Setelah surat diajukan, ubah status menjadi Surat Sudah Diajukan ke Rektor.</p>
   <% if (suratSiap.length) { %>
-  <form method="post" action="<%= url('/staf/pencairan') %>" data-konfirmasi="Surat sudah diterima Keuangan? Status akan menjadi Proses Pencairan.">
+  <form method="post" action="<%= url('/staf/pencairan') %>" data-konfirmasi="Surat sudah diajukan ke Rektor? Status akan menjadi Surat Sudah Diajukan ke Rektor.">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <input type="hidden" name="kembali" value="<%= url('/dashboard') %>">
     <%- include('partials/_tabel', { rows: suratSiap, pilih: true }) %>
     <div class="aksi">
-      <button class="btn primary" type="submit" data-butuh-pilihan>Surat sudah diterima Keuangan, proses pencairan</button>
+      <button class="btn primary" type="submit" data-butuh-pilihan>Surat sudah diajukan ke Rektor</button>
       <span class="muted">Cetak PDF surat dari tombol Buka pada masing-masing pengajuan.</span>
     </div>
   </form>

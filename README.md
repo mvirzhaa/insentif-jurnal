@@ -13,7 +13,7 @@ Aplikasi web (Node.js + Express + EJS + PostgreSQL) untuk mengelola pengajuan in
 | 4 | Staf LPPM | Satu klik **Buat surat permohonan pencairan** ke Rektor (nomor otomatis) | Surat Menunggu Paraf Kepala Pusat |
 | 5 | Kepala Pusat | Satu klik **Paraf** | Surat Menunggu TTD Kepala LPPM |
 | 6 | Kepala LPPM | Satu klik **Tanda tangani** (QR verifikasi tertanam di PDF) | Surat Diterima Kepala LPPM (bisa dicetak) |
-| 7 | Staf LPPM | Setelah surat diterima Keuangan secara offline, ubah status | Proses Pencairan |
+| 7 | Staf LPPM | Setelah surat diajukan ke Rektor secara offline, ubah status | Surat Sudah Diajukan ke Rektor |
 
 Pengaju memantau progres di `/cek` dengan memasukkan token (tanpa login). NIDN disensor di halaman itu.
 

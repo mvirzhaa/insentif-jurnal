@@ -125,13 +125,13 @@ async function tandatangani(user, ids) {
         [p.id, user.id, ...snapshot(user)]
       );
       await c.query(`UPDATE pengajuan SET status='surat_diterima_kepala', updated_at=now() WHERE id=$1`, [p.id]);
-      await addRiwayat(c, p.id, 'surat_diterima_kepala', 'Surat permohonan ditandatangani Kepala LPPM, siap dicetak dan dikirim ke Keuangan.', user.nama);
+      await addRiwayat(c, p.id, 'surat_diterima_kepala', 'Surat permohonan ditandatangani Kepala LPPM, siap dicetak dan diajukan ke Rektor.', user.nama);
     }
     return rows.length;
   });
 }
 
-// Staf LPPM: surat sudah diterima Keuangan (offline) -> Proses Pencairan
+// Staf LPPM: surat sudah diajukan ke Rektor -> Surat Sudah Diajukan ke Rektor
 async function prosesPencairan(user, ids, catatan) {
   ids = uniqueIds(ids);
   catatan = String(catatan || '').trim().slice(0, 500);
@@ -139,7 +139,7 @@ async function prosesPencairan(user, ids, catatan) {
     const rows = await kunci(c, ids, 'surat_diterima_kepala');
     for (const p of rows) {
       await c.query(`UPDATE pengajuan SET status='proses_pencairan', updated_at=now() WHERE id=$1`, [p.id]);
-      await addRiwayat(c, p.id, 'proses_pencairan', `Surat diterima Keuangan, proses pencairan.${catatan ? ' ' + catatan : ''}`, user.nama);
+      await addRiwayat(c, p.id, 'proses_pencairan', `Surat sudah diajukan ke Rektor.${catatan ? ' ' + catatan : ''}`, user.nama);
     }
     return rows.length;
   });

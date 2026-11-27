@@ -209,11 +209,11 @@ test('alur lengkap: input -> nota dinas -> pemeriksaan -> surat -> paraf -> TTD 
   r = await new Client(base).get('/verifikasi/000000000000000000000000');
   assert.equal(r.status, 404);
 
-  // 10. Keuangan menerima surat (offline) -> staf ubah status Proses Pencairan
-  r = await staf.post('/staf/pencairan', { ids: [A.id, B.id], catatan: 'Diterima Bu Rina', kembali: '/dashboard' });
-  assert.match(r.text, /2 pengajuan diubah menjadi Proses Pencairan/);
+  // 10. Surat diajukan ke Rektor -> staf ubah status Surat Sudah Diajukan ke Rektor
+  r = await staf.post('/staf/pencairan', { ids: [A.id, B.id], catatan: 'Diserahkan ke Sekretariat', kembali: '/dashboard' });
+  assert.match(r.text, /2 pengajuan diubah statusnya menjadi Surat Sudah Diajukan ke Rektor/);
   r = await publik.post('/cek', { token: tokens[0] });
-  assert.match(r.text, /pencairan insentif sedang diproses/);
+  assert.match(r.text, /Surat permohonan pencairan sudah diajukan ke Rektor/);
 
   // Riwayat lengkap tersimpan
   const rw = (await query('SELECT status FROM riwayat WHERE pengajuan_id=$1 ORDER BY id', [A.id])).rows.map((x) => x.status);

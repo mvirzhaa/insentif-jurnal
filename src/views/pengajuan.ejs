@@ -91,14 +91,14 @@
 
 <% if (role === 'staf' && p.status === 'surat_diterima_kepala') { %>
 <section class="card aksi-card">
-  <h2>Tindakan: serahkan ke Keuangan</h2>
-  <p class="muted">Cetak surat (tombol di bawah), serahkan ke Keuangan, lalu ubah status setelah surat diterima.</p>
-  <form method="post" action="<%= url('/staf/pencairan') %>" class="form" data-konfirmasi="Surat sudah diterima Keuangan?">
+  <h2>Tindakan: ajukan ke Rektor</h2>
+  <p class="muted">Cetak surat (tombol di bawah), ajukan ke Rektor, lalu ubah status setelah surat diajukan.</p>
+  <form method="post" action="<%= url('/staf/pencairan') %>" class="form" data-konfirmasi="Surat sudah diajukan ke Rektor?">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="ids" value="<%= p.id %>"><input type="hidden" name="kembali" value="<%= back %>">
     <label>Catatan (opsional)
-      <input name="catatan" maxlength="500" placeholder="mis. diterima Bu Rina, bagian Keuangan">
+      <input name="catatan" maxlength="500" placeholder="mis. diserahkan ke Sekretariat Rektor">
     </label>
-    <button class="btn primary" type="submit">Surat sudah diterima Keuangan, proses pencairan</button>
+    <button class="btn primary" type="submit">Surat sudah diajukan ke Rektor</button>
   </form>
 </section>
 <% } %>

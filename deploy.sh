@@ -31,3 +31,4 @@ pm2 save
 echo "=========================================="
 echo " Selesai! Aplikasi berhasil diperbarui.   "
 echo "=========================================="
+

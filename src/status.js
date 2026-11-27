@@ -32,11 +32,11 @@ const STATUS = {
   },
   surat_diterima_kepala: {
     label: 'Surat Diterima Kepala LPPM', tone: 'ok', selesai: 5,
-    publik: 'Surat permohonan pencairan sudah ditandatangani Kepala LPPM dan diteruskan ke Keuangan.',
+    publik: 'Surat permohonan pencairan sudah ditandatangani Kepala LPPM dan diajukan ke Rektor.',
   },
   proses_pencairan: {
-    label: 'Proses Pencairan', tone: 'ok', selesai: 6, final: true,
-    publik: 'Surat sudah diterima bagian Keuangan dan pencairan insentif sedang diproses.',
+    label: 'Surat Sudah Diajukan ke Rektor', tone: 'ok', selesai: 6, final: true,
+    publik: 'Surat permohonan pencairan sudah diajukan ke Rektor.',
   },
 };
 
@@ -46,7 +46,7 @@ const TAHAP_PUBLIK = [
   'Berkas diterima, surat permohonan pencairan dibuat',
   'Surat diparaf Kepala Pusat',
   'Surat ditandatangani Kepala LPPM',
-  'Proses pencairan di Keuangan',
+  'Surat sudah diajukan ke Rektor',
 ];
 
 const info = (s) => STATUS[s] || { label: s, tone: 'info', selesai: 0, publik: '' };

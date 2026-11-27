@@ -67,7 +67,7 @@ router.post('/staf/lengkapi/:id', ...staf, async (req, res) => {
 
 router.post('/staf/pencairan', ...staf, async (req, res) => {
   const n = await alur.prosesPencairan(req.user, toArray(req.body.ids), req.body.catatan);
-  flash(req, 'ok', `${n} pengajuan diubah menjadi Proses Pencairan.`);
+  flash(req, 'ok', `${n} pengajuan diubah statusnya menjadi Surat Sudah Diajukan ke Rektor.`);
   res.redirect(kembali(req, '/dashboard'));
 });
 
