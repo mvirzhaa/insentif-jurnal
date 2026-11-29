@@ -1,8 +1,6 @@
 // Tes integrasi alur lengkap terhadap PostgreSQL sungguhan.
 // Jalankan: createdb insentif_jurnal_test (atau set TEST_DATABASE_URL) lalu npm test
 process.env.DATABASE_URL = process.env.TEST_DATABASE_URL || 'postgres://insentif:insentif_dev@localhost:5432/insentif_jurnal_test';
-process.env.RATE_LIMIT_LOGIN = '1000';
-process.env.RATE_LIMIT_CEK = '1000';
 process.env.BASE_URL = 'http://localhost:4321';
 process.env.SESSION_SECRET = 'rahasia-tes';
 

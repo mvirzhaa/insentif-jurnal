@@ -3,7 +3,6 @@ const express = require('express');
 const session = require('express-session');
 const PgStore = require('connect-pg-simple')(session);
 const helmet = require('helmet');
-const { rateLimit } = require('express-rate-limit');
 
 const config = require('./config');
 const { pool } = require('./db');
@@ -85,15 +84,9 @@ function createApp() {
   app.use(loadUser);
   app.use(csrf);
 
-  const batas = (limit, judul) => rateLimit({
-    windowMs: 15 * 60 * 1000, limit, standardHeaders: true, legacyHeaders: false,
-    handler: (req, res) => res.status(429).render('error', { judul, pesan: 'Terlalu banyak percobaan. Coba lagi dalam beberapa menit.' }),
-  });
-  const limiter = { login: batas(config.limitLogin, 'Terlalu banyak percobaan login'), cek: batas(config.limitCek, 'Terlalu banyak pengecekan') };
-
   const router = express.Router();
-  router.use(require('./routes/public')(limiter));
-  router.use(require('./routes/auth')(limiter));
+  router.use(require('./routes/public'));
+  router.use(require('./routes/auth'));
   router.use(require('./routes/internal'));
   router.use(require('./routes/staf'));
   router.use(require('./routes/kepala'));

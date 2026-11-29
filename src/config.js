@@ -60,9 +60,6 @@ const config = {
   alamat: env.ALAMAT_KOP || 'Jl. K.H. Sholeh Iskandar Km. 2, Kedung Badak, Tanah Sareal, Kota Bogor 16162',
   kota: env.KOTA_SURAT || 'Bogor',
   pusatNama: env.PUSAT_NAMA || 'Pusat Pengelolaan Jurnal dan HKI',
-
-  limitLogin: Number(env.RATE_LIMIT_LOGIN || 10),
-  limitCek: Number(env.RATE_LIMIT_CEK || 30),
 };
 
 module.exports = config;

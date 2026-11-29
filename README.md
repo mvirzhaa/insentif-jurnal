@@ -55,7 +55,7 @@ Contoh nginx: `proxy_pass http://127.0.0.1:3000;` dengan header `Host` dan `X-Fo
 
 ## Keamanan
 
-Kata sandi di-hash bcrypt, sesi disimpan di PostgreSQL, token CSRF di setiap form POST, pembatasan percobaan login dan cek token, header keamanan (helmet, CSP tanpa skrip inline), seluruh tindakan alur memakai kunci baris + pengecekan status sehingga klik ganda atau dua pejabat bersamaan tidak merusak data.
+Kata sandi di-hash bcrypt, sesi disimpan di PostgreSQL, token CSRF di setiap form POST, header keamanan (helmet, CSP tanpa skrip inline), seluruh tindakan alur memakai kunci baris + pengecekan status sehingga klik ganda atau dua pejabat bersamaan tidak merusak data.
 
 ## Tes
 
